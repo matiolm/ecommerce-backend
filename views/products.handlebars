@@ -1,0 +1,25 @@
+<h2 style="margin-bottom:1rem">Catálogo de Productos</h2>
+
+<div class="grid">
+  {{#each products}}
+  <div class="card">
+    <h3>{{this.title}}</h3>
+    <p style="color:#666;font-size:13px">{{this.category}}</p>
+    <p style="font-size:1.2rem;font-weight:bold;margin:0.5rem 0">${{this.price}}</p>
+    <p style="font-size:13px">Stock: {{this.stock}}</p>
+    <a href="/products/{{this._id}}" class="btn btn-primary" style="margin-top:0.5rem">Ver detalle</a>
+  </div>
+  {{else}}
+  <p>No hay productos disponibles.</p>
+  {{/each}}
+</div>
+
+<div class="pagination">
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}" class="btn btn-primary">← Anterior</a>
+  {{/if}}
+  <span>Página {{page}} de {{totalPages}}</span>
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}" class="btn btn-primary">Siguiente →</a>
+  {{/if}}
+</div>
